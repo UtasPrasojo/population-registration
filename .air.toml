@@ -1,0 +1,38 @@
+root = "."
+testdata_dir = "testdata"
+tmp_dir = "tmp"
+
+[build]
+  # Perintah build: Output diarahkan ke folder tmp, source dari cmd/api/main.go
+  cmd = "go build -o ./tmp/main ./cmd/api/main.go"
+  
+  # File binary yang akan dijalankan
+  bin = "./tmp/main"
+  
+  # Pantau perubahan pada file dengan ekstensi ini
+  include_ext = ["go", "tpl", "tmpl", "html", "toml", "yaml", "yml"]
+  
+  # Abaikan folder berikut agar tidak memicu build ulang yang tidak perlu
+  exclude_dir = ["assets", "tmp", "vendor", "testdata", "docs"]
+  
+  # Waktu tunggu sebelum build ulang (dalam milidetik)
+  delay = 1000
+  
+  # Hentikan proses lama jika build gagal
+  stop_on_error = true
+  
+  # Log warna-warni agar mudah dibaca
+  log_color = true
+
+[log]
+  time = true
+
+[color]
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  # Bersihkan folder tmp saat Air dimatikan
+  clean_on_exit = true
